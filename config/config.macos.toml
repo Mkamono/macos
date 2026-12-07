@@ -2,6 +2,14 @@
 gcloud = "latest"
 node = "lts"
 
+[bootstrap.hooks]
+# The gcloud installer needs Python 3.14 on macOS. Keep it out of [tools]
+# so each project still controls its own Python version.
+pre-tools = '''
+mise="$HOME/.local/bin/mise"
+"$mise" where python@3.14 >/dev/null 2>&1 || "$mise" install --quiet python@3.14
+'''
+
 [env]
 TF_CLI_ARGS_plan = "--parallelism=50"
 TF_CLI_ARGS_apply = "--parallelism=50"

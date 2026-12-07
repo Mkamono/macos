@@ -9,7 +9,9 @@ Apple SiliconのMacで、[miseの公式バイナリ](https://mise.jdx.dev/instal
 MISE_AUTO_ENV=1 ~/.local/bin/mise bootstrap --adopt Mkamono/macos --dry-run
 ```
 
-出力を確認して `--dry-run` を外す。個人用アプリも入れる場合は、プレビューと適用の両方で `mise` の直後に `-E private` を付ける。セットアップ後は新しいターミナルを開く。GoとPythonのバージョンは必要なプロジェクトの `mise.toml` で指定する。Gitの設定は各Macで管理する。
+出力を確認して `--dry-run` を外す。個人用アプリも入れる場合は、プレビューと適用の両方で `mise` の直後に `-E private` を付ける。セットアップ後は新しいターミナルを開く。
+
+GoとPythonのバージョンは必要なプロジェクトの `mise.toml` で指定する。gcloudのインストールに必要なPython 3.14はbootstrapが用意する。Gitの設定は各Macで管理する。
 
 ### 初回に行うこと
 
