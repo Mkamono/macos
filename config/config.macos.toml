@@ -1,0 +1,34 @@
+[tools]
+gcloud = "latest"
+node = "lts"
+
+[env]
+TF_CLI_ARGS_plan = "--parallelism=50"
+TF_CLI_ARGS_apply = "--parallelism=50"
+
+[bootstrap.packages]
+"brew:cirruslabs/cli/tart" = "latest"
+"brew:docker-compose" = "latest"
+"brew:mas" = "latest"
+"brew-cask:aside" = "latest"
+"brew-cask:chatgpt" = { adopt = true }
+"brew-cask:ghostty" = "latest"
+"brew-cask:google-chrome" = "latest"
+"brew-cask:google-japanese-ime" = "latest"
+"brew-cask:logi-options+" = "latest"
+"brew-cask:tailscale-app" = "latest"
+
+[bootstrap.user]
+login_shell = "/bin/zsh"
+
+[dotfiles."~/.zshrc/activate"]
+block = '''
+export MISE_AUTO_ENV=1
+typeset -U path
+path=("$HOME/.local/bin" /opt/homebrew/bin /opt/homebrew/sbin "${path[@]}")
+eval "$("$HOME/.local/bin/mise" activate zsh)"
+'''
+
+[tasks."install:app-store"]
+description = "App StoreからLINEとPrime Videoを導入"
+run = "mas install 539883307 545519333"

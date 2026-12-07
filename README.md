@@ -1,3 +1,39 @@
+## macOSのセットアップ
+
+Apple SiliconのMacで、[miseの公式バイナリ](https://mise.jdx.dev/installing-mise.html)を `~/.local/bin/mise` に導入する。Gitが使える状態で次のプレビューを確認する。`MISE_AUTO_ENV=1` はmacOS用の設定を初回から読み込むために指定する。以降の対話シェルはzshの起動設定で有効になる。
+リポジトリの取得に認証が必要な場合は、先に `~/.local/bin/mise x gh@latest -- gh auth login` と `~/.local/bin/mise x gh@latest -- gh auth setup-git` を実行する。
+
+```sh
+MISE_AUTO_ENV=1 ~/.local/bin/mise bootstrap --adopt Mkamono/macos --dry-run
+```
+
+出力を確認して `--dry-run` を外す。個人用アプリも入れる場合は、プレビューと適用の両方で `mise` の直後に `-E private` を付ける。セットアップ後は新しいターミナルを開く。GoとPythonのバージョンは必要なプロジェクトの `mise.toml` で指定する。Gitの設定は各Macで管理する。
+
+### 初回に行うこと
+
+- システム設定の「バッテリー」から、標準の充電上限を80%に設定する。 [Appleの手順](https://support.apple.com/ja-jp/102338)
+- Google日本語入力を入力ソースに追加する。Rayvyとremapを起動して必要なアクセシビリティ権限を許可する。
+- Tailscaleにサインインする。DockのArrove Duoは `dev-vm` リポジトリの手順で作る。
+- Mac App Storeにサインインして `mise run install:app-store` を実行する。購入済みのLINEとPrime Videoを導入する。
+- `mise run install:melissa` でMelissaの公式パッケージを導入する。インストーラの実行には管理者権限が必要。
+
+### 音楽制作ツール
+
+- Studio One 6はライセンスに対応する公式DMGから導入して認証する。既存の曲と音源は `~/Documents/Studio One` の `Songs` と `Sound Sets` から復元する。 [公式の導入手順](https://support.presonus.com/hc/en-us/articles/8847848511117-Studio-One-6-Installing-Studio-One-from-DMG-on-macOS)
+- Melodyne 5はCelemonyアカウントからインストーラを取得し、本体とプラグインを導入して認証する。 [公式の導入手順](https://helpcenter.celemony.com/M5/doc/melodyneEssential5/en/M5tour_InstallationActivation?env=live)
+- `private` で導入されるIK Product Managerにサインインし、AmpliTube 5とTONEXを導入・認証する。 [IK Product Manager](https://www.ikmultimedia.com/products/productmanager/)
+- MPD218 EditorはMPD218を登録済みのinMusicアカウントからダウンロードする。 [Akaiの案内](https://support.akaipro.com/en/support/solutions/articles/69000801286-akai-pro-mpd218-frequently-asked-questions)
+
+### 移行前の検証
+
+まずTartのクリーンなmacOSでセットアップを試す。ローカルの検証用リポジトリを使う場合は `--adopt` の対象にそのパスを渡す。本番と同じ同期先を使う前に、書き込み可能な検証用リポジトリで履歴の自動同期を確認する。
+
+1. 共通設定を適用して再ログインする。zsh、mise本体、Node.jsのLTS、gcloud、`docker-compose` の実行と、`private` を選んだ場合の導入対象を確認する。
+2. Rayvyの `Option+B` でAside、`Command+Shift+V` でクリップボード履歴を開く。remapと、`Option`＋矢印キーのウインドウ操作、Finderの並べ替えも確認する。
+3. Logi Options+の導入後に、Webカメラ用のRightSightが個別に起動しているかを確認する。Logitechの機器設定とTailscale経由のArrove Duoは実機でも確認する。 [Logi Options+の対応機器と機能](https://support.logi.com/hc/en-gb/articles/26234733929111-Getting-Started-Logi-Options)
+4. 実機への移行前に現行設定と履歴を保存する。旧 `~/.config/mise.toml` の `XDG_CONFIG_HOME` 指定と、`~/.zprofile` のHomebrew版mise起動設定を退役させ、`mise config ls` と `command -v mise` で参照先を確かめる。
+5. remapは旧 `com.local.remap` と新しいLaunchAgentの起動を切り替える。動作確認が済んだものから、従来のアプリや補助プロセスを1件ずつアンインストールする。
+
 ## setting
 
 mise cfg

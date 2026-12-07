@@ -1,5 +1,7 @@
 [bootstrap.packages]
 "brew-cask:bitwarden" = "latest"
+"brew-cask:brave-browser" = "latest"
+"brew-cask:discord" = "latest"
+"brew-cask:google-drive" = "latest"
+"brew-cask:ik-product-manager" = "latest"
 "brew-cask:spotify" = "latest"
-"brew-cask:steam" = "latest"
-"brew-cask:zen" = "latest"

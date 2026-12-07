@@ -12,7 +12,7 @@ bundle_id = 'com.mitchellh.ghostty'
 key = 'option+t'
 
 [[hotkeys]]
-bundle_id = 'com.apple.Safari'
+bundle_id = 'at.studio.AsideBrowser'
 key = 'option+b'
 
 [[hotkeys]]
