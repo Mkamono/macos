@@ -7,7 +7,6 @@ TF_CLI_ARGS_plan = "--parallelism=50"
 TF_CLI_ARGS_apply = "--parallelism=50"
 
 [bootstrap.packages]
-"brew:cirruslabs/cli/tart" = "latest"
 "brew:docker-compose" = "latest"
 "brew:mas" = "latest"
 "brew-cask:aside" = "latest"
@@ -18,8 +17,22 @@ TF_CLI_ARGS_apply = "--parallelism=50"
 "brew-cask:logi-options+" = "latest"
 "brew-cask:tailscale-app" = "latest"
 
+[bootstrap.packages."macos-app:tart"]
+version = "2.42.0"
+url = "https://github.com/openai/tart/releases/download/{{version}}/tart.tar.gz"
+sha256 = "a95dda214b5f676298430d665a8174992e6b300dd20c653385b60481ae819ddf"
+artifact = "tart.app"
+os = "macos/arm64"
+
 [bootstrap.user]
 login_shell = "/bin/zsh"
+
+[dotfiles."~/.local/bin/tart"]
+permissions = "0755"
+content = '''
+#!/bin/sh
+exec /Applications/tart.app/Contents/MacOS/tart "$@"
+'''
 
 [dotfiles."~/.zshrc/activate"]
 block = '''

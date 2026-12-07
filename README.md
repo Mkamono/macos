@@ -1,7 +1,9 @@
 ## macOSのセットアップ
 
-Apple SiliconのMacで、[miseの公式バイナリ](https://mise.jdx.dev/installing-mise.html)を `~/.local/bin/mise` に導入する。Gitが使える状態で次のプレビューを確認する。`MISE_AUTO_ENV=1` はmacOS用の設定を初回から読み込むために指定する。以降の対話シェルはzshの起動設定で有効になる。
+Apple SiliconのMacで、[miseの公式バイナリ](https://mise.jdx.dev/installing-mise.html)を `~/.local/bin/mise` に導入する。Gitが使えない場合は `~/.local/bin/mise bootstrap macos command-line-tools apply` でコマンドラインツールを導入する。
 リポジトリの取得に認証が必要な場合は、先に `~/.local/bin/mise x gh@latest -- gh auth login` と `~/.local/bin/mise x gh@latest -- gh auth setup-git` を実行する。
+
+次のプレビューでは、`MISE_AUTO_ENV=1` を指定してmacOS用の設定を初回から読み込む。以降の対話シェルはzshの起動設定で有効になる。
 
 ```sh
 MISE_AUTO_ENV=1 ~/.local/bin/mise bootstrap --adopt Mkamono/macos --dry-run
