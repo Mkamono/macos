@@ -25,7 +25,7 @@ GoとPythonのバージョンは必要なプロジェクトの `mise.toml` で�
 
 - Studio One 6はライセンスに対応する公式DMGから導入して認証する。既存の曲と音源は `~/Documents/Studio One` の `Songs` と `Sound Sets` から復元する。 [公式の導入手順](https://support.presonus.com/hc/en-us/articles/8847848511117-Studio-One-6-Installing-Studio-One-from-DMG-on-macOS)
 - Melodyne 5はCelemonyアカウントからインストーラを取得し、本体とプラグインを導入して認証する。 [公式の導入手順](https://helpcenter.celemony.com/M5/doc/melodyneEssential5/en/M5tour_InstallationActivation?env=live)
-- `private` で導入されるIK Product Managerにサインインし、AmpliTube 5とTONEXを導入・認証する。 [IK Product Manager](https://www.ikmultimedia.com/products/productmanager/)
+- `private` のbootstrapは、公式インストーラからIK Product Managerも導入する。アプリにサインインし、AmpliTube 5とTONEXを導入・認証する。 [IK Product Manager](https://ikmultimedia.com/pages/ik-product-manager)
 - MPD218 EditorはMPD218を登録済みのinMusicアカウントからダウンロードする。 [Akaiの案内](https://support.akaipro.com/en/support/solutions/articles/69000801286-akai-pro-mpd218-frequently-asked-questions)
 
 ### 移行前の検証
