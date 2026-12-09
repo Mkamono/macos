@@ -4,6 +4,7 @@
 "brew-cask:discord" = "latest"
 "brew-cask:google-drive" = "latest"
 "brew-cask:spotify" = "latest"
+"brew-cask:zen" = "latest"
 
 [bootstrap.hooks]
 # IK Multimedia only serves the installer when the request includes a Referer.
