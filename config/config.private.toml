@@ -1,0 +1,55 @@
+[bootstrap.packages]
+"brew-cask:bitwarden" = "latest"
+"brew-cask:brave-browser" = "latest"
+"brew-cask:discord" = "latest"
+"brew-cask:google-drive" = "latest"
+"brew-cask:spotify" = "latest"
+"brew-cask:zen" = "latest"
+
+[bootstrap.hooks]
+# IK Multimedia only serves the installer when the request includes a Referer.
+final = '''
+if [ "$(/usr/bin/uname -s)" = Darwin ]; then
+    "$HOME/.local/bin/mise" -E private run install:ik-product-manager
+fi
+'''
+
+[tasks."install:ik-product-manager"]
+description = "macOSに公式インストーラからIK Product Managerを導入"
+run = '''
+set -eu
+[ "$(/usr/bin/uname -s)" = Darwin ] || exit 1
+receipt=com.ikmultimedia.productmanager
+app='/Applications/IK Product Manager.app'
+if [ -d "$app" ] && /usr/sbin/pkgutil --pkg-info "$receipt" >/dev/null 2>&1; then
+    printf '%s\n' 'IK Product Managerは導入済みです。'
+    exit 0
+fi
+
+version=1.1.16
+url="https://g1.ikmultimedia.com/plugins/ProductManager/ik_product_manager_$version.dmg"
+sha256=8240a9bd17f60442caa028fe827ce584a21ff9a2239829a97ed5f0f57eee82f9
+temp_dir=$(/usr/bin/mktemp -d "${TMPDIR:-/tmp}/mise-ik-product-manager.XXXXXXXX")
+image="$temp_dir/IKProductManager.dmg"
+mountpoint="$temp_dir/volume"
+mounted=false
+
+cleanup() {
+    if "$mounted" && ! /usr/bin/hdiutil detach "$mountpoint" >/dev/null; then
+        printf 'DMGの取り外しに失敗しました。作業ディレクトリは %s です。\n' "$temp_dir" >&2
+        return
+    fi
+    /bin/rm -rf -- "$temp_dir"
+}
+trap cleanup EXIT
+
+/usr/bin/curl --fail --silent --show-error --location --retry 2 \
+    --referer https://ikmultimedia.com/pages/ik-product-manager --output "$image" "$url"
+printf '%s  %s\n' "$sha256" "$image" | /usr/bin/shasum -a 256 -c -
+/bin/mkdir "$mountpoint"
+/usr/bin/hdiutil attach -readonly -nobrowse -mountpoint "$mountpoint" "$image" >/dev/null
+mounted=true
+/usr/bin/sudo /usr/sbin/installer -pkg "$mountpoint/Install IK Product Manager (v$version).pkg" -target /
+/usr/sbin/pkgutil --pkg-info "$receipt" >/dev/null
+test -d "$app"
+'''

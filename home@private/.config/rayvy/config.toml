@@ -1,6 +1,7 @@
 [clipboard]
 enabled = true
 excluded_bundle_ids = []
+hotkey = 'cmd+shift+v'
 max_items = 100
 
 [launcher]
@@ -13,10 +14,6 @@ key = 'option+t'
 [[hotkeys]]
 bundle_id = 'app.zen-browser.zen'
 key = 'option+b'
-
-[[hotkeys]]
-bundle_id = 'com.microsoft.VSCode'
-key = 'option+v'
 
 [[hotkeys]]
 bundle_id = 'com.apple.systempreferences'
