@@ -17,7 +17,18 @@
       "path": "home/.config/rayvy/config.toml",
       "autosave": true,
       "encrypt": false,
-      "variants": []
+      "variants": [
+        {
+          "os": [],
+          "profile": "private",
+          "default": false
+        },
+        {
+          "os": [],
+          "profile": null,
+          "default": true
+        }
+      ]
     },
     {
       "path": "home/.config/remap/config.json",

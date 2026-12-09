@@ -9,7 +9,7 @@ Apple SiliconのMacで、[miseの公式バイナリ](https://mise.jdx.dev/instal
 MISE_AUTO_ENV=1 ~/.local/bin/mise bootstrap --adopt Mkamono/macos --dry-run
 ```
 
-出力を確認して `--dry-run` を外す。個人用アプリも入れる場合は、プレビューと適用の両方で `mise` の直後に `-E private` を付ける。セットアップ後は新しいターミナルを開く。
+出力を確認して `--dry-run` を外す。個人用アプリも入れる場合は、プレビューと適用の両方で `mise` の直後に `-E private` を付ける。個人用の構成を適用するときは `--save-env` も付け、再ログイン後の設定同期でも `private` が選ばれるようにする。セットアップ後は新しいターミナルを開く。
 
 GoとPythonのバージョンは必要なプロジェクトの `mise.toml` で指定する。gcloudのインストールに必要なPython 3.14はbootstrapが用意する。Gitの設定は各Macで管理する。
 
@@ -33,7 +33,7 @@ GoとPythonのバージョンは必要なプロジェクトの `mise.toml` で�
 まずTartのクリーンなmacOSでセットアップを試す。ローカルの検証用リポジトリを使う場合は `--adopt` の対象にそのパスを渡す。本番と同じ同期先を使う前に、書き込み可能な検証用リポジトリで履歴の自動同期を確認する。
 
 1. 共通設定を適用して再ログインする。zsh、mise本体、Node.jsのLTS、gcloud、`docker-compose` の実行と、`private` を選んだ場合の導入対象を確認する。
-2. Rayvyの `Option+B` でAside、`Command+Shift+V` でクリップボード履歴を開く。remapと、`Option`＋矢印キーのウインドウ操作、Finderの並べ替えも確認する。
+2. Rayvyの `Option+B` で共通構成ではAside、`private` ではZenを開く。`Command+Shift+V` でクリップボード履歴を開く。remapと、`Option`＋矢印キーのウインドウ操作、Finderの並べ替えも確認する。
 3. Logi Options+の導入後、bootstrapはログインユーザーのWebカメラ自動フレーミング機能「RightSight」を無効にする。再ログイン後もRightSightが停止していることを確認する。Logitechの機器設定とTailscale経由のArrove Duoは実機でも確認する。 [Logi Options+の対応機器と機能](https://support.logi.com/hc/en-gb/articles/26234733929111-Getting-Started-Logi-Options)
 4. 実機への移行前に現行設定と履歴を保存する。旧 `~/.config/mise.toml` の `XDG_CONFIG_HOME` 指定と、`~/.zprofile` のHomebrew版mise起動設定を退役させ、`mise config ls` と `command -v mise` で参照先を確かめる。
 5. remapは旧 `com.local.remap` と新しいLaunchAgentの起動を切り替える。動作確認が済んだものから、従来のアプリや補助プロセスを1件ずつアンインストールする。

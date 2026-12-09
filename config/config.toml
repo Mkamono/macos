@@ -1,8 +1,11 @@
 [dotfiles]
 "~/.config/mise" = { mode = "track" }
 "~/.config/ghostty/config" = { mode = "track" }
-"~/.config/rayvy/config.toml" = { mode = "track" }
 "~/.config/remap/config.json" = { mode = "track" }
+
+[dotfiles."~/.config/rayvy/config.toml"]
+mode = "track"
+variants = [{ profile = "private" }, { default = true }]
 
 [history]
 exclude = ["~/.config/mise/miserc.toml"]
