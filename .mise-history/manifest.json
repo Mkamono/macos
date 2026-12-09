@@ -31,7 +31,6 @@
   ],
   "recipients": [],
   "permissions": {
-    "config/tasks/install/melissa": 493,
-    "home/.config": 489
+    "config/tasks/install/melissa": 493
   }
 }
