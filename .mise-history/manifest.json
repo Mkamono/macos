@@ -8,10 +8,27 @@
       "variants": []
     },
     {
-      "path": "home/.config/rayvy/config.toml",
+      "path": "home/.config/ghostty/config",
       "autosave": true,
       "encrypt": false,
       "variants": []
+    },
+    {
+      "path": "home/.config/rayvy/config.toml",
+      "autosave": true,
+      "encrypt": false,
+      "variants": [
+        {
+          "os": [],
+          "profile": "private",
+          "default": false
+        },
+        {
+          "os": [],
+          "profile": null,
+          "default": true
+        }
+      ]
     },
     {
       "path": "home/.config/remap/config.json",
@@ -25,6 +42,6 @@
   ],
   "recipients": [],
   "permissions": {
-    "home/.config": 489
+    "config/tasks/install/melissa": 493
   }
 }

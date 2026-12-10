@@ -1,15 +1,16 @@
 [dotfiles]
 "~/.config/mise" = { mode = "track" }
-"~/.config/rayvy/config.toml" = { mode = "track" }
+"~/.config/ghostty/config" = { mode = "track" }
 "~/.config/remap/config.json" = { mode = "track" }
-"~/.zshrc/activate" = { block = 'eval "$(~/.local/bin/mise activate zsh)"' }
+
+[dotfiles."~/.config/rayvy/config.toml"]
+mode = "track"
+variants = [{ profile = "private" }, { default = true }]
 
 [history]
 exclude = ["~/.config/mise/miserc.toml"]
 
 [bootstrap.packages]
-"brew-cask:visual-studio-code" = "latest"
-"brew-cask:brave-browser" = "latest"
 "brew-cask:meetingbar" = "latest"
 "brew-cask:slack" = "latest"
 
@@ -31,7 +32,6 @@ sha256 = "a4233db8972691af27884bc573a0e0d4f9ca1f62f08337db5d6cce056fc8074d"
 artifact = "remap.app"
 os = "macos/arm64"
 
-# Optional: launch remap automatically at login.
 [bootstrap.macos.launchd.agents.remap]
 program = "/Applications/remap.app/Contents/MacOS/remap"
 run_at_load = true
@@ -80,12 +80,6 @@ claude = "latest"
 codex = "latest"
 gh = "latest"
 terraform = "latest"
-
-[env]
-_.path = [
-    "/Applications/Visual Studio Code.app/Contents/Resources/app/bin",
-    "HOME/.local/bin"
-]
 
 [tasks.readme]
 run = "gh repo read-file README.md --repo Mkamono/macos"
