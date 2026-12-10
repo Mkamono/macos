@@ -1,0 +1,20 @@
+[clipboard]
+enabled = true
+excluded_bundle_ids = []
+hotkey = 'cmd+shift+v'
+max_items = 100
+
+[launcher]
+hotkey = 'option+space'
+
+[[hotkeys]]
+bundle_id = 'com.mitchellh.ghostty'
+key = 'option+t'
+
+[[hotkeys]]
+bundle_id = 'at.studio.AsideBrowser'
+key = 'option+b'
+
+[[hotkeys]]
+bundle_id = 'com.apple.systempreferences'
+key = 'option+i'
