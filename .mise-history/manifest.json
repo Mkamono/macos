@@ -1,45 +1,7 @@
 {
   "format": 1,
-  "enrollment": [
-    {
-      "path": "config",
-      "autosave": true,
-      "encrypt": false,
-      "variants": []
-    },
-    {
-      "path": "home/.config/ghostty/config",
-      "autosave": true,
-      "encrypt": false,
-      "variants": []
-    },
-    {
-      "path": "home/.config/rayvy/config.toml",
-      "autosave": true,
-      "encrypt": false,
-      "variants": [
-        {
-          "os": [],
-          "profile": "private",
-          "default": false
-        },
-        {
-          "os": [],
-          "profile": null,
-          "default": true
-        }
-      ]
-    },
-    {
-      "path": "home/.config/remap/config.json",
-      "autosave": true,
-      "encrypt": false,
-      "variants": []
-    }
-  ],
-  "exclude": [
-    "~/.config/mise/miserc.toml"
-  ],
+  "enrollment": [],
+  "exclude": [],
   "recipients": [],
   "permissions": {}
 }
