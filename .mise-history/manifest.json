@@ -41,7 +41,5 @@
     "~/.config/mise/miserc.toml"
   ],
   "recipients": [],
-  "permissions": {
-    "config/tasks/install/melissa": 493
-  }
+  "permissions": {}
 }
